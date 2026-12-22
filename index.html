@@ -47,19 +47,48 @@ main{display:grid;gap:28px;padding-block:22px 40px}
 .man{background:var(--paper);color:var(--k);padding:22px 24px 24px;margin:8px 0 26px;display:grid;gap:6px}.man h1{font-size:clamp(38px,7vw,72px);line-height:1.08;overflow-wrap:break-word}.man .q{font:400 clamp(24px,4vw,34px)/1.2 Anton,Impact,sans-serif;color:#a81405}.man p{font-size:18px}.man .l{color:var(--k)}.man .dl{color:#a81405}
 .info{margin-bottom:30px;max-width:75ch}.info h2{font-size:28px;margin-bottom:10px}.info ul{padding-left:20px;margin:6px 0}.info p{margin-top:6px}
 .conto{margin-top:14px;border:2px solid var(--ink);padding:14px 16px;max-width:560px}.conto div{display:flex;justify-content:space-between;gap:12px}.conto .tt{font:400 30px/1.2 Anton,Impact,sans-serif;border-top:1.5px solid var(--line);margin-top:8px;padding-top:8px}.conto .tt span:last-child{color:var(--red)}
+textarea{font:inherit;font-size:16px;color:inherit;border-radius:0;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;width:100%;min-height:96px;resize:vertical}
+#fa form,#ffields{display:grid;gap:26px;max-width:860px}.fr{display:grid;gap:22px}@media(min-width:700px){.fr{grid-template-columns:1fr 1fr}}
+#fa label{font-size:15px;margin-bottom:6px}#fa label em{font-style:normal;color:var(--red)}#fa .hint{font-size:14px;color:var(--soft);margin-top:5px}
+#fa input:focus,#fa textarea:focus,#fa select:focus{border-color:var(--ink)}#fa [aria-invalid=true]{border-color:var(--red)}
+.at{display:flex}.at span{display:grid;place-items:center;padding-inline:12px;border:1.5px solid var(--line);border-right:0;color:var(--soft);font-weight:600}
+#fa fieldset{border:0;padding:0;margin:0}#fa legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#ferr{color:var(--red);font-weight:700}.send{font:400 26px/1 Anton,Impact,sans-serif;text-transform:uppercase;padding:14px 30px;justify-self:start}
+.fatto{border:2px solid var(--ink);padding:22px 24px;max-width:860px;display:grid;gap:12px}.fatto h2{font-size:34px}
 footer{border-top:2px solid var(--ink);padding-block:26px 40px;color:var(--soft);font-size:15px}footer a{color:var(--ink)}
 </style></head><body>
 <datalist id="cl"></datalist>
 <div id="casa"><header><div class="in"><div class="testa"><h1 class="logo" aria-label="In Da Game"><i aria-hidden="true">In Da</i><span aria-hidden="true">Game</span></h1>
 <div class="top"><p id="next">Loading battles…</p>
-<div class="acts"><a class="b go" href="https://www.instagram.com/indagame_events/">Follow on Instagram</a><button id="ics" hidden>Add to my calendar</button></div></div></div>
+<div class="acts"><a class="b go" href="https://www.instagram.com/indagame_events/">Follow on Instagram</a><a class="b" href="#add">Add a battle</a><button id="ics" hidden>Add to my calendar</button></div></div></div>
 <div id="tiles" role="group" aria-label="Filter by style"></div>
 <div id="altro" hidden><div><h3>More styles</h3><div class="ch" id="as"></div></div><div><h3>Formats</h3><div class="ch" id="fo"></div></div><p class="small">Pick a style and a format together to see only the battles that have both.</p></div></div></header>
 <div class="in bar"><select id="area" aria-label="Area"><option value="">Whole world</option></select><input class="da" list="cl" placeholder="Your city, for travel costs" aria-label="Your city" autocomplete="off"><button id="clr" hidden>Clear filters</button></div>
 <main class="in"><aside><div class="nav"><button id="prev" aria-label="Previous month">‹</button><h2 id="mese"></h2><button id="succ" aria-label="Next month">›</button></div><div id="grid"></div><p class="small dam" role="status"></p></aside>
 <section aria-label="Battles"><div id="list" aria-live="polite"></div></section></main></div>
+<main class="in pag" id="fa" style="display:block" hidden><a class="back" href="#">← All battles</a>
+<div class="man"><h1>Add a battle</h1><p>Know a street dance battle that is missing? Tell us. It shows up in the calendar the next day, and we check it against the official source every Monday. Add the event's Instagram profile: from then on we follow it and catch the next editions by ourselves.</p></div>
+<form id="ff" novalidate><div id="ffields">
+<div><label for="f_nome">Battle name <em>*</em></label><input id="f_nome" required maxlength="120" autocomplete="off" placeholder="e.g. Back To The Style 2027"></div>
+<div class="fr"><div><label for="f_ini">Start date <em>*</em></label><input id="f_ini" type="date" required></div><div><label for="f_fin">End date</label><input id="f_fin" type="date"><p class="hint">Leave empty if it is one day.</p></div></div>
+<div class="fr"><div><label for="f_cit">City <em>*</em></label><input id="f_cit" list="cl2" required maxlength="80" autocomplete="off"><datalist id="cl2"></datalist></div><div><label for="f_pae">Country <em>*</em></label><input id="f_pae" required maxlength="60" autocomplete="country-name"></div></div>
+<div><label for="f_luo">Venue</label><input id="f_luo" maxlength="140" autocomplete="off" placeholder="Name and address, if you know it"></div>
+<div class="fr"><div><label for="f_ig">Instagram profile of the event <em>*</em></label><div class="at"><span aria-hidden="true">@</span><input id="f_ig" required maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="eventname"></div><p class="hint">The organizers' profile. We'll follow it for the next editions.</p></div>
+<div><label for="f_link">Official link <em>*</em></label><input id="f_link" type="url" required maxlength="300" placeholder="https://" autocomplete="off"><p class="hint">Website, ticket page or the Instagram post.</p></div></div>
+<fieldset><legend>Styles <em style="color:var(--red);font-style:normal">*</em></legend><div class="ch" id="f_sti"></div></fieldset>
+<fieldset><legend>Formats</legend><div class="ch" id="f_for"></div></fieldset>
+<div><label for="f_cat">Categories</label><textarea id="f_cat" maxlength="600" placeholder="e.g. Popping 1vs1 open, Hip Hop 2vs2, Kids under 12, Crew battle"></textarea></div>
+<div class="fr"><div><label for="f_sca">Online registration closes</label><input id="f_sca" type="date"></div><div><label for="f_mail">Your email</label><input id="f_mail" type="email" maxlength="120" autocomplete="email"><p class="hint">Optional. Only if we need to ask you something. Never shown.</p></div></div>
+<div class="trap" aria-hidden="true"><label for="f_web">Website</label><input id="f_web" tabindex="-1" autocomplete="off"></div>
+</div>
+<p id="ferr" role="alert"></p>
+<button class="b go send" type="submit" id="fsend">Send the battle</button>
+</form>
+<div class="fatto" id="fok" hidden><h2>Thanks, got it!</h2><p>We add it to the calendar overnight, and check it against the official source on Monday.</p><div class="row"><button class="b go" id="fagain">Add another battle</button><a class="b" href="#">Back to the calendar</a></div></div>
+</main>
 <main class="in pag" id="evento" style="display:block" hidden><a class="back" href="#">← All battles</a><div id="eh"></div></main>
-<footer><div class="in"><p>New dates every Monday. Your battle missing or wrong? Send a DM to <a href="https://www.instagram.com/indagame_events/">@indagame_events</a>. Always double-check the official channels of the event before you travel.</p><p class="small" id="agg"></p><p class="small"><a href="privacy.html">Privacy policy</a> · City coordinates from GeoNames</p></div></footer>
+<footer><div class="in"><p>New dates every Monday. Your battle missing? <a href="#add">Add it with this form</a>: it shows up here the next day. Something wrong? Send a DM to <a href="https://www.instagram.com/indagame_events/">@indagame_events</a>. Always double-check the official channels of the event before you travel.</p><p class="small" id="agg"></p><p class="small"><a href="privacy.html">Privacy policy</a> · City coordinates from GeoNames</p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),M='January February March April May June July August September October November December'.split(' '),WD='Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),arr=x=>Array.isArray(x)?x:[];
@@ -105,7 +134,7 @@ const scad=e=>{const sc=okd(e.scadenza);if(!sc)return'';const l=Math.round((dt(s
 const tag=e=>arr(e.stili).map(x=>`<span class="${[...PRIMI,...ALTRI].some(v=>selS.has(v[0])&&v[1].test(x))?'on':''}">${E(sty(x))}</span>`).join('');
 function card(e){const a=okd(e.inizio),f=end(e),h='#b-'+E(e.id),t=viaggio(e);return `<article class="ev" id="e-${E(e.id)}"><div class="d ${a&&f!=a?'due':''}">${a?`<b>${dt(a).getDate()}${f!=a?'–'+dt(f).getDate():''}</b>${M[dt(a).getMonth()].slice(0,3)} ${a.slice(0,4)}`:'Date TBA'}</div><div class="t"><h3><a href="${h}">${E(e.nome)}</a></h3><p>${E([citta(e.citta),paese(e.paese)].filter(Boolean).join(', '))}</p><div class="chips">${tag(e)}</div>${scad(e)}${t?`<p class="tr">From ${E(da)}: about ${eur(t.tot)} per person, ${t.volo?'flying':'by car'}</p>`:''}<div class="row"><a class="b go" href="${h}">Open</a></div></div></article>`}
 function list(){tiles();aree();grid();if(!loaded)return;let m='',h='';const v=vis();for(const e of v){const a=okd(e.inizio),k=a?M[dt(a).getMonth()]+' '+a.slice(0,4):'Date TBA';if(k!=m){h+=`<h2>${k}</h2>`;m=k}h+=card(e)}
-$('list').innerHTML=h||`<p>No battles here for now. Know one? Send us a DM on Instagram.</p>`;$('ics').hidden=!v.some(e=>okd(e.inizio));
+$('list').innerHTML=h||`<p>No battles here for now. Know one? <a href="#add">Add it here</a>.</p>`;$('ics').hidden=!v.some(e=>okd(e.inizio));
 const n=v.filter(e=>okd(e.inizio)>=oggi())[0];$('next').innerHTML=n?`Next battle: <b>${E(n.nome)}</b>, ${hum(n.inizio)} in ${E(citta(n.citta))}${okd(n.scadenza)>=oggi()?`. Register by <b>${hum(n.scadenza)}</b>`:''}.`:'No upcoming battles with a date yet.'}
 function grid(){const v=vis().filter(e=>okd(e.inizio)),b=mon||(d=>new Date(d.getFullYear(),d.getMonth(),1))(v[0]?dt(v[0].inizio):new Date());if(loaded)mon=b;$('mese').textContent=M[b.getMonth()].slice(0,3)+' '+b.getFullYear();
 let h='MTWTFSS'.split('').map(x=>`<span class="w">${x}</span>`).join('');const off=(b.getDay()+6)%7,n=new Date(b.getFullYear(),b.getMonth()+1,0).getDate();
@@ -120,10 +149,39 @@ const maps=e=>'https://www.google.com/maps/search/?'+new URLSearchParams({api:1,
 const gcal=e=>'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.nome,dates:e.inizio.replace(/-/g,'')+'/'+add(end(e),1).replace(/-/g,''),location:[e.luogo,e.citta].filter(Boolean).join(', '),details:arr(e.categorie).join('\n')+'\n'+(e.link||'')});
 function pagina(){const id=decodeURIComponent(location.hash.slice(3)),e=ev.find(x=>x.id==id);if(!e)return;const lk=url(e.link),ig=han(e.ig),t=viaggio(e),r=(a,b)=>`<div><span>${a}</span><span>${b}</span></div>`;
 $('eh').innerHTML=`<div class="man"><h1>${E(e.nome)}</h1><p class="q">${E(quando(e))}, ${E(citta(e.citta))}</p>${e.luogo?`<p>${E(e.luogo)}</p>`:''}<p><b>${E(arr(e.stili).map(sty).join(' / '))}</b></p>${scad(e)}<div class="row">${lk?`<a class="l" href="${E(lk)}" target="_blank" rel="noopener">Website & registration</a>`:''}${ig?`<a class="l" href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a>`:''}<a class="l" href="${E(maps(e))}" target="_blank" rel="noopener">Map</a></div></div>
-<div class="info"><h2>Categories</h2>${arr(e.categorie).length?`<ul>${arr(e.categorie).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:'<p>Not announced yet.</p>'}${e.prezzo?`<p><b>Entry fee:</b> ${E(e.prezzo)}</p>`:''}${e.note?`<p style="white-space:pre-line">${E(e.note)}</p>`:''}${okd(e.controllato)?`<p class="small">Checked on ${hum(e.controllato)}. Details are copied from the organizers: always confirm on their channels.</p>`:''}<div class="row">${okd(e.inizio)?`<a class="b" href="${E(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a>`:''}</div></div>
+<div class="info"><h2>Categories</h2>${arr(e.categorie).length?`<ul>${arr(e.categorie).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:'<p>Not announced yet.</p>'}${e.prezzo?`<p><b>Entry fee:</b> ${E(e.prezzo)}</p>`:''}${e.note?`<p style="white-space:pre-line">${E(e.note)}</p>`:''}${okd(e.controllato)?`<p class="small">Checked on ${hum(e.controllato)}. Details are copied from the organizers: always confirm on their channels.</p>`:`<p class="small">Not checked yet: details sent by a user. Confirm on the organizers' channels.</p>`}<div class="row">${okd(e.inizio)?`<a class="b" href="${E(gcal(e))}" target="_blank" rel="noopener">Google Calendar</a>`:''}</div></div>
 <div class="info"><h2>Trip cost</h2>${t?`<div class="conto">${r(`${t.volo?'Flight, rough estimate':'Car, '+t.km+' km each way, alone'}`,eur(t.v))+r(`Sleep, ${t.notti} night${t.notti==1?'':'s'}`,eur(t.dorm))+r('Food',eur(t.cibo))}<div class="tt"><span>Per person</span><span>${eur(t.tot)}</span></div></div><p class="small">A rough estimate from ${E(da)}, entry fee not included.</p>`:`<p>Write your city at the top of the home page to get an estimate.</p>`}</div>`;document.title=e.nome+' – In Da Game'}
-function vai(){const ev_=location.hash.startsWith('#b-');$('casa').hidden=ev_;$('evento').hidden=!ev_;if(ev_){pagina();scrollTo(0,0)}else document.title='In Da Game – Street dance battle calendar'}
+function vai(){const ev_=location.hash.startsWith('#b-'),fa=location.hash=='#add';$('casa').hidden=ev_||fa;$('evento').hidden=!ev_;$('fa').hidden=!fa;if(ev_){pagina();scrollTo(0,0)}else if(fa){document.title='Add a battle – In Da Game';scrollTo(0,0)}else document.title='In Da Game – Street dance battle calendar'}
 addEventListener('hashchange',vai);
+{const GF='https://docs.google.com/forms/d/e/1FAIpQLSepY1hfNhvooR3tKZ21uHEvHQ5mavkWwtlid_fbHYhkBZ_t_A/formResponse';
+const ST=[...PRIMI,...ALTRI].map(v=>v[0]).filter(n=>n!='TBA'),FO=FORM.map(v=>v[0]);
+const chips=(id,l)=>{$(id).innerHTML=l.map(n=>`<button type="button" aria-pressed="false">${E(n)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true')}};
+chips('f_sti',ST);chips('f_for',FO);
+const sel=id=>[...$(id).querySelectorAll('[aria-pressed=true]')].map(b=>b.textContent);
+const v=id=>$(id).value.trim();$('f_ini').min=oggi();
+$('f_cit').oninput=e=>{const q=norm(e.target.value);$('cl2').innerHTML=q.length<2?'':cit.filter(c=>norm(c[0]).startsWith(q)).slice(0,20).map(c=>`<option value="${E(c[0])}">`).join('')};
+$('f_ig').onblur=e=>{e.target.value=han(String(e.target.value).replace(/^.*instagram\.com\//i,'').split(/[/?]/)[0])};
+const ferr=(m,id)=>{$('ferr').textContent=m;document.querySelectorAll('#ff [aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));if(id){$(id).setAttribute('aria-invalid','true');$(id).focus()}return false};
+function check(){const req=[['f_nome','the battle name'],['f_ini','the start date'],['f_cit','the city'],['f_pae','the country'],['f_ig','the Instagram profile'],['f_link','the official link']];
+for(const[id,t]of req)if(!v(id))return ferr('Please add '+t+'.',id);
+if(v('f_ini')<oggi())return ferr('The start date is in the past: we list only upcoming battles.','f_ini');
+if(v('f_fin')&&v('f_fin')<v('f_ini'))return ferr('The end date comes before the start date.','f_fin');
+if(!/^[\w.]{2,30}$/.test(han(v('f_ig'))))return ferr('Write the Instagram profile as a name, like eventname.','f_ig');
+if(!/^https?:\/\/\S+\.\S+/i.test(v('f_link')))return ferr('The link should start with https://','f_link');
+if(!sel('f_sti').length)return ferr('Pick at least one style.');
+if(v('f_mail')&&!$('f_mail').checkValidity())return ferr('That email does not look right.','f_mail');
+ferr('');return true}
+$('ff').onsubmit=async e=>{e.preventDefault();if(!check())return;const fine=()=>{$('ff').hidden=true;$('fok').hidden=false;scrollTo(0,0)};
+if(v('f_web'))return fine();
+const cat=['Styles: '+sel('f_sti').join(', '),sel('f_for').length?'Formats: '+sel('f_for').join(', '):'',v('f_cat')?'Categories: '+v('f_cat'):''].filter(Boolean).join(' | ');
+const d={2060980467:v('f_nome'),895632891:v('f_ini'),32192203:v('f_fin'),543192715:v('f_cit'),1999984934:v('f_pae'),799222873:'@'+han(v('f_ig')),1748823513:v('f_link'),463193379:cat,372661549:v('f_luo'),1750065208:v('f_sca'),1138568457:v('f_mail')};
+const body=new URLSearchParams();for(const k in d)if(d[k])body.append('entry.'+k,d[k]);
+$('fsend').disabled=true;$('fsend').textContent='Sending…';
+try{await fetch(GF,{method:'POST',mode:'no-cors',body});fine()}
+catch(x){$('ferr').innerHTML='Sending did not work. Check your connection and try again, or use <a href="'+GF.replace('formResponse','viewform')+'" target="_blank" rel="noopener">this form</a>.'}
+finally{$('fsend').disabled=false;$('fsend').textContent='Send the battle'}};
+$('fagain').onclick=()=>{$('ff').reset();document.querySelectorAll('#ff [aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));$('fok').hidden=true;$('ff').hidden=false;ferr('');$('f_nome').focus()};
+}
 /* ics */
 $('ics').onclick=()=>{const q=s=>String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/([,;])/g,'\\$1'),z=s=>s.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]|\.\d+/g,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//In Da Game//EN'];
 for(const e of vis())if(okd(e.inizio))L.push('BEGIN:VEVENT','UID:'+e.id+'@indagame','DTSTAMP:'+now,'DTSTART;VALUE=DATE:'+z(e.inizio),'DTEND;VALUE=DATE:'+z(add(end(e),1)),'SUMMARY:'+q(e.nome),'LOCATION:'+q([e.luogo,e.citta].filter(Boolean).join(', ')),'DESCRIPTION:'+q(arr(e.categorie).join('\n')+'\n'+(e.link||'')),'END:VEVENT');
