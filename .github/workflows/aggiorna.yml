@@ -1,0 +1,43 @@
+name: Aggiorna dal Drive
+# Ogni ora copia nel sito i file della cartella Drive "InDaGame-sito".
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scarica i file dal Drive
+        env:
+          KEY: ${{ secrets.DRIVE_API_KEY }}
+          FOLDER: 1JENdtSZDwoXC-pIsJdV9zKA7Q_WoXmJH
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          key, folder = os.environ['KEY'], os.environ['FOLDER']
+          ok = {'index.html', 'calendario.json', 'citta.json', 'privacy.html', 'logo.png', 'logo-120.png'}
+          q = urllib.parse.urlencode({'q': f"'{folder}' in parents and trashed=false", 'orderBy': 'modifiedTime desc',
+                                      'fields': 'files(id,name,modifiedTime)', 'pageSize': 100, 'key': key})
+          files = json.load(urllib.request.urlopen('https://www.googleapis.com/drive/v3/files?' + q))['files']
+          done = set()
+          for f in files:
+              n = f['name']
+              if n not in ok or n in done:
+                  continue
+              done.add(n)
+              data = urllib.request.urlopen(f"https://www.googleapis.com/drive/v3/files/{f['id']}?alt=media&key={key}").read()
+              if n.endswith('.json'):
+                  json.loads(data)
+              open(n, 'wb').write(data)
+              print('ok', n, f['modifiedTime'])
+          PY
+      - name: Salva se qualcosa e cambiato
+        run: |
+          git config user.name "In Da Game"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Aggiornamento dal Drive" && git push)
